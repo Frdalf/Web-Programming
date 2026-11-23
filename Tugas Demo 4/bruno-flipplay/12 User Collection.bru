@@ -1,0 +1,21 @@
+meta {
+  name: 12 User Collection
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/users/2/collection
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("koleksi Nisa berisi media baru", function () {
+    const ids = res.getBody().data.map(m => m.id);
+    expect(ids).to.include(bru.getVar("mediaId"));
+  });
+}

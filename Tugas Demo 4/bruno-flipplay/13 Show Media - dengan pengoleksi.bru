@@ -1,0 +1,20 @@
+meta {
+  name: 13 Show Media - dengan pengoleksi
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/api/media/{{mediaId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("collected_by berisi Nisa (eager loading)", function () {
+    expect(res.getBody().data.collected_by[0].name).to.equal("Nisa");
+  });
+}

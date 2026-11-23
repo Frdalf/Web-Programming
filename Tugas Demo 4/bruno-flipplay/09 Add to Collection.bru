@@ -1,0 +1,23 @@
+meta {
+  name: 09 Add to Collection
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/users/2/collection
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "media_id": {{mediaId}}
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

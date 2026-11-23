@@ -1,0 +1,17 @@
+meta {
+  name: 18 Show Media - setelah dihapus (404)
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/api/media/{{mediaId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

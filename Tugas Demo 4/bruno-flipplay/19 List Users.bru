@@ -1,0 +1,21 @@
+meta {
+  name: 19 List Users
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/api/users
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("Farid punya 2 media di koleksi", function () {
+    const farid = res.getBody().data.find(u => u.name === "Farid");
+    expect(farid.collection_count).to.equal(2);
+  });
+}

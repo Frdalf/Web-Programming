@@ -1,0 +1,23 @@
+meta {
+  name: 10 Add to Collection - duplikat (409)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/users/2/collection
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "media_id": {{mediaId}}
+  }
+}
+
+tests {
+  test("status 409", function () {
+    expect(res.getStatus()).to.equal(409);
+  });
+}

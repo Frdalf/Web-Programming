@@ -1,0 +1,17 @@
+meta {
+  name: 15 Remove from Collection - tidak ada (404)
+  type: http
+  seq: 16
+}
+
+delete {
+  url: {{baseUrl}}/api/users/2/collection/{{mediaId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

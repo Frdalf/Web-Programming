@@ -1,0 +1,27 @@
+meta {
+  name: 04 Create Media - judul duplikat (422)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/media
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Sousou no Frieren",
+    "type": "manga"
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.getStatus()).to.equal(422);
+  });
+  test("pesan judul duplikat", function () {
+    expect(res.getBody().errors.title[0]).to.equal("Judul media dengan jenis yang sama sudah ada di FlipPlay");
+  });
+}

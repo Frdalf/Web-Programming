@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "FlipPlay API (Demo 4)",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}

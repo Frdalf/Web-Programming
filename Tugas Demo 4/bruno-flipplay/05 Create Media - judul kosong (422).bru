@@ -1,0 +1,27 @@
+meta {
+  name: 05 Create Media - judul kosong (422)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/media
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "",
+    "type": "anime"
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.getStatus()).to.equal(422);
+  });
+  test("pesan judul wajib", function () {
+    expect(res.getBody().errors.title[0]).to.equal("Judul media wajib diisi");
+  });
+}

@@ -1,0 +1,20 @@
+meta {
+  name: 07 Show Media
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/media/{{mediaId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("collected_by masih kosong", function () {
+    expect(res.getBody().data.collected_by).to.eql([]);
+  });
+}

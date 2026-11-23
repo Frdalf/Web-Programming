@@ -1,0 +1,21 @@
+meta {
+  name: 01 List Media
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/media
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("berisi 10 media per halaman (pagination)", function () {
+    expect(res.getBody().data).to.have.lengthOf(10);
+    expect(res.getBody().meta.total).to.equal(18);
+  });
+}

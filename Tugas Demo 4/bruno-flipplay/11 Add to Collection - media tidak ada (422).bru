@@ -1,0 +1,23 @@
+meta {
+  name: 11 Add to Collection - media tidak ada (422)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/users/2/collection
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "media_id": 9999
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.getStatus()).to.equal(422);
+  });
+}

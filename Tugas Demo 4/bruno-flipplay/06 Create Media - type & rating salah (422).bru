@@ -1,0 +1,28 @@
+meta {
+  name: 06 Create Media - type & rating salah (422)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/media
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Media Asal",
+    "type": "novel",
+    "rating": 12
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.getStatus()).to.equal(422);
+  });
+  test("error pada type dan rating", function () {
+    expect(res.getBody().errors).to.have.keys("type", "rating");
+  });
+}

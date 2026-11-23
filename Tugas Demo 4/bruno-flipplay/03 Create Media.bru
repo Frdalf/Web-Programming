@@ -1,0 +1,35 @@
+meta {
+  name: 03 Create Media
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/media
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Sousou no Frieren",
+    "type": "manga",
+    "length": 140,
+    "rating": 9.0,
+    "genres": ["Adventure", "Fantasy"],
+    "poster_url": "https://media.kitsu.app/manga/poster_images/frieren/small.jpg"
+  }
+}
+
+script:post-response {
+  bru.setVar("mediaId", res.getBody().data.id);
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("length_label dari accessor", function () {
+    expect(res.getBody().data.length_label).to.equal("140 chapter");
+  });
+}

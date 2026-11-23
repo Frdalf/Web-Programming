@@ -1,0 +1,27 @@
+meta {
+  name: 08 Update Media (PATCH sebagian)
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/api/media/{{mediaId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "rating": 9.3
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("rating berubah, judul tetap", function () {
+    expect(res.getBody().data.rating).to.equal(9.3);
+    expect(res.getBody().data.title).to.equal("Sousou no Frieren");
+  });
+}
