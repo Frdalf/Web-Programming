@@ -1,0 +1,21 @@
+meta {
+  name: Hapus dari koleksi (200)
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/api/users/{{userId}}/collection/{{mediaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

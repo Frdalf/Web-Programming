@@ -1,0 +1,39 @@
+meta {
+  name: Register (kirim role creator, tetap user)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "User Baru",
+    "email": "{{regEmail}}",
+    "password": "password123",
+    "role": "creator"
+  }
+}
+
+script:pre-request {
+  bru.setVar("regEmail", "user" + Date.now() + "@flipplay.test");
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("ada token, role tetap user", function () {
+    const b = res.getBody();
+    expect(b.token).to.be.a("string");
+    expect(b.user.role).to.equal("user");
+  });
+}
+
+docs {
+  Register -> 201. Field role dari request diabaikan (anti privilege escalation).
+}

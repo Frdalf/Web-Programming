@@ -1,0 +1,27 @@
+meta {
+  name: Tambah ke koleksi sendiri (201)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/users/{{userId}}/collection
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+body:json {
+  {
+    "media_id": {{mediaId}}
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

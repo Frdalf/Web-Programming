@@ -1,0 +1,24 @@
+meta {
+  name: Login - email tidak terdaftar (401)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "tidakada@flipplay.test",
+    "password": "password"
+  }
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

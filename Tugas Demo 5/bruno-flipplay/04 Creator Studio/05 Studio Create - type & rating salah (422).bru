@@ -1,0 +1,34 @@
+meta {
+  name: Studio Create - type & rating salah (422)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/studio/media
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+body:json {
+  {
+    "title": "Salah Jenis",
+    "type": "novel",
+    "rating": 15
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.getStatus()).to.equal(422);
+  });
+  test("error type & rating", function () {
+    const e = res.getBody().errors;
+    expect(e).to.have.property("type");
+    expect(e).to.have.property("rating");
+  });
+}

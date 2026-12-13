@@ -1,0 +1,24 @@
+meta {
+  name: Logout (200)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/auth/logout
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tmpToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("pesan: Logout berhasil", function () {
+    expect(res.getBody().message).to.equal("Logout berhasil");
+  });
+}

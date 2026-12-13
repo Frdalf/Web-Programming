@@ -1,0 +1,20 @@
+meta {
+  name: Thumbnail bisa dibuka lewat URL publik (200)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{thumbUrl}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("content-type gambar", function () {
+    expect(res.getHeaders()["content-type"]).to.include("image/png");
+  });
+}

@@ -1,0 +1,26 @@
+meta {
+  name: List Media (tanpa token)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/media
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("ada data & paginasi", function () {
+    const b = res.getBody();
+    expect(b.data).to.be.an("array");
+    expect(b).to.have.property("meta");
+  });
+}
+
+docs {
+  Katalog dibuka untuk umum (route publik).
+}

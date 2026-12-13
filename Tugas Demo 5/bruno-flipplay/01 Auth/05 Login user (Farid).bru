@@ -1,0 +1,33 @@
+meta {
+  name: Login user (Farid)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "farid@flipplay.test",
+    "password": "password"
+  }
+}
+
+script:post-response {
+  bru.setVar("userToken", res.getBody().token);
+  bru.setVar("userId", res.getBody().user.id);
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("token ada & role user", function () {
+    expect(res.getBody().token).to.be.a("string");
+    expect(res.getBody().user.role).to.equal("user");
+  });
+}

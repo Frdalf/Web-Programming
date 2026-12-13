@@ -1,0 +1,20 @@
+meta {
+  name: Search Media (tanpa token)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/media?search=a&type=anime&per_page=5
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("semua type anime", function () {
+    res.getBody().data.forEach(m => expect(m.type).to.equal("anime"));
+  });
+}

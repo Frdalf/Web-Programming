@@ -1,0 +1,23 @@
+meta {
+  name: Tambah koleksi - tanpa token (401)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/users/{{userId}}/collection
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "media_id": {{mediaId}}
+  }
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Me setelah logout (401)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tmpToken}}
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  Token sudah di-blacklist, tidak bisa dipakai lagi.
+}

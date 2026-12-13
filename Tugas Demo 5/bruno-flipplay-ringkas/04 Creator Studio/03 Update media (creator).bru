@@ -1,0 +1,30 @@
+meta {
+  name: Update media (creator)
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/studio/media/{{mediaId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+body:json {
+  {
+    "rating": 9.1
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("rating berubah", function () {
+    expect(Number(res.getBody().data.rating)).to.equal(9.1);
+  });
+}

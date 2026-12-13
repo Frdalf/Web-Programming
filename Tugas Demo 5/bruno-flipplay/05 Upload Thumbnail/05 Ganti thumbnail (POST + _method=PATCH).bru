@@ -1,0 +1,37 @@
+meta {
+  name: Ganti thumbnail (POST + _method=PATCH)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/studio/media/{{thumbId}}
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+body:multipart-form {
+  _method: PATCH
+  thumbnail: @file(files/thumbnail-baru.png) @contentType(image/png)
+}
+
+script:post-response {
+  bru.setVar("thumbUrlBaru", res.getBody().data.thumbnail_url);
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("URL thumbnail berganti", function () {
+    expect(res.getBody().data.thumbnail_url).to.not.equal(bru.getVar("thumbUrl"));
+  });
+}
+
+docs {
+  PHP tidak mengisi file pada PATCH multipart, jadi dikirim POST dengan field _method=PATCH.
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Studio list - tanpa token (401)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/studio/media
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+  test("pesan: Unauthenticated.", function () {
+    expect(res.getBody().message).to.equal("Unauthenticated.");
+  });
+}

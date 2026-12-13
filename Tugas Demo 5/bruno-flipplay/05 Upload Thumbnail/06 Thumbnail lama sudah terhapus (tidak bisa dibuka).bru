@@ -1,0 +1,21 @@
+meta {
+  name: Thumbnail lama sudah terhapus (tidak bisa dibuka)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{thumbUrl}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("file tidak bisa dibuka (403/404)", function () {
+    expect([403, 404]).to.include(res.getStatus());
+  });
+}
+
+docs {
+  artisan serve membalas 403 untuk file yang tidak ada; server produksi biasanya 404.
+}

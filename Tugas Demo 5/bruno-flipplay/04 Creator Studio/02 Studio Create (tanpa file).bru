@@ -1,0 +1,44 @@
+meta {
+  name: Studio Create (tanpa file)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/studio/media
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+body:json {
+  {
+    "title": "{{judulBaru}}",
+    "type": "anime",
+    "length": 12,
+    "rating": 8.4,
+    "genres": ["Action", "Fantasy"]
+  }
+}
+
+script:pre-request {
+  bru.setVar("judulBaru", "Demo Anime " + Date.now());
+}
+
+script:post-response {
+  bru.setVar("mediaId", res.getBody().data.id);
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("data tersimpan", function () {
+    const d = res.getBody().data;
+    expect(d.length_label).to.equal("12 episode");
+    expect(d.thumbnail_url).to.equal(null);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Me - token ngawur (401)
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: token.palsu.123
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

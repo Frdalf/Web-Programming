@@ -1,0 +1,24 @@
+meta {
+  name: Studio List (creator)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/studio/media?per_page=5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("array data", function () {
+    expect(res.getBody().data).to.be.an("array");
+  });
+}

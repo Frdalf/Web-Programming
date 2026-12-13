@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #222; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 24px; background: #1f3a5f; color: #fff; }
+header h1 { margin: 0; font-size: 1.4rem; }
+#login-form, #user-info { display: flex; gap: 8px; align-items: center; }
+main { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; padding: 20px 24px; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+.card { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.card h2 { margin-top: 0; font-size: 1.1rem; }
+label { display: block; margin-top: 10px; font-weight: 600; font-size: .9rem; }
+input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: .95rem; }
+header input { width: auto; }
+input.invalid { border-color: #c0392b; }
+.field-error { display: block; min-height: 1em; color: #c0392b; font-size: .8rem; margin-top: 3px; }
+button { padding: 8px 14px; border: none; border-radius: 5px; background: #2e6fd8; color: #fff; cursor: pointer; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+#book-form button { margin-top: 14px; }
+.delete-btn, #logout-btn { background: #c0392b; }
+#book-list { list-style: none; padding: 0; margin: 0; }
+#book-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; }
+#book-list li.empty { color: #777; }
+.author { color: #555; }
+.badge { font-size: .75rem; padding: 2px 8px; border-radius: 10px; margin-left: 6px; }
+.badge.ok { background: #e3f6e8; color: #1e7a3a; }
+.badge.no { background: #fdecea; color: #a8322a; }
+.message { margin: 16px 24px 0; padding: 10px 14px; border-radius: 6px; }
+.message.success { background: #e3f6e8; color: #1e7a3a; }
+.message.error { background: #fdecea; color: #a8322a; }
+.card .message { margin: 0 0 10px; }
+.hidden { display: none !important; }

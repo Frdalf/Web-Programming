@@ -1,0 +1,21 @@
+meta {
+  name: Studio Show - tidak ditemukan (404)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/studio/media/99999
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

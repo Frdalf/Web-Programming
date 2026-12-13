@@ -1,0 +1,21 @@
+meta {
+  name: Hapus koleksi orang lain (403)
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{baseUrl}}/api/users/2/collection/{{mediaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

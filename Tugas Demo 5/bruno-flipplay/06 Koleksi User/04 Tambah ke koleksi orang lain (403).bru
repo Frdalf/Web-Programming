@@ -1,0 +1,27 @@
+meta {
+  name: Tambah ke koleksi orang lain (403)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/users/2/collection
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+body:json {
+  {
+    "media_id": {{mediaId}}
+  }
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

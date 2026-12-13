@@ -1,0 +1,30 @@
+meta {
+  name: Upload file bukan gambar (422)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/studio/media
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+body:multipart-form {
+  title: Salah File
+  type: anime
+  thumbnail: @file(files/catatan.txt) @contentType(text/plain)
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.getStatus()).to.equal(422);
+  });
+  test("error thumbnail", function () {
+    expect(res.getBody().errors).to.have.property("thumbnail");
+  });
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Lihat koleksi sendiri
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/users/{{userId}}/collection
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("memuat media baru", function () {
+    const ids = res.getBody().data.map(m => m.id);
+    expect(ids).to.include(bru.getVar("mediaId"));
+  });
+}

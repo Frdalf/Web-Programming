@@ -1,0 +1,24 @@
+meta {
+  name: Hapus media -> file ikut terhapus
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/studio/media/{{thumbId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("pesan: Media berhasil dihapus", function () {
+    expect(res.getBody().message).to.equal("Media berhasil dihapus");
+  });
+}

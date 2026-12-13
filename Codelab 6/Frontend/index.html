@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codelab 6 - Perpustakaan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Perpustakaan</h1>
+    <div id="auth-area">
+      <!-- Login admin: dibutuhkan untuk POST & DELETE (route role:admin) -->
+      <form id="login-form">
+        <input type="email" id="login-email" placeholder="Email admin" value="admin@gmail.com" required>
+        <input type="password" id="login-password" placeholder="Password" required>
+        <button type="submit" id="login-btn">Login</button>
+      </form>
+      <div id="user-info" class="hidden">
+        <span id="user-name"></span>
+        <button id="logout-btn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <p id="global-message" class="message hidden"></p>
+
+  <main>
+    <section class="card">
+      <h2>Tambah Buku</h2>
+      <form id="book-form" novalidate>
+        <label for="title">Judul</label>
+        <input type="text" id="title" name="title">
+        <small class="field-error" data-field="title"></small>
+
+        <label for="author">Penulis</label>
+        <input type="text" id="author" name="author">
+        <small class="field-error" data-field="author"></small>
+
+        <button type="submit" id="submit-btn">Simpan</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Katalog Buku</h2>
+      <p id="loading" class="hidden">⏳ Memuat data buku...</p>
+      <p id="list-error" class="message error hidden"></p>
+      <ul id="book-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

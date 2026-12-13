@@ -1,0 +1,20 @@
+meta {
+  name: Show Media (tanpa token)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/media/1
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("id = 1", function () {
+    expect(res.getBody().data.id).to.equal(1);
+  });
+}

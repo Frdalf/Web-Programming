@@ -1,0 +1,32 @@
+meta {
+  name: Media publik tidak bisa ditulis (405)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/media
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+body:json {
+  {
+    "title": "Lewat jalur publik",
+    "type": "anime"
+  }
+}
+
+tests {
+  test("status 405", function () {
+    expect(res.getStatus()).to.equal(405);
+  });
+}
+
+docs {
+  POST /api/media sudah tidak ada; operasi tulis hanya lewat /api/studio/media.
+}

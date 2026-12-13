@@ -1,0 +1,24 @@
+meta {
+  name: Show media (creator)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/studio/media/{{mediaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("id sesuai", function () {
+    expect(res.getBody().data.id).to.equal(bru.getVar("mediaId"));
+  });
+}

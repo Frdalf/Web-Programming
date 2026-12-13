@@ -1,0 +1,21 @@
+meta {
+  name: Studio Delete - sudah tidak ada (404)
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/studio/media/{{mediaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

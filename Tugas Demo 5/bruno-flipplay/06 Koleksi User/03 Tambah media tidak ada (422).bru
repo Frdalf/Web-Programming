@@ -1,0 +1,27 @@
+meta {
+  name: Tambah media tidak ada (422)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/users/{{userId}}/collection
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+body:json {
+  {
+    "media_id": 99999
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.getStatus()).to.equal(422);
+  });
+}

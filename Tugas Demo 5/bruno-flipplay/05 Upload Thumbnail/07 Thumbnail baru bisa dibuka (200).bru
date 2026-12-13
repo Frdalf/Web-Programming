@@ -1,0 +1,17 @@
+meta {
+  name: Thumbnail baru bisa dibuka (200)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{thumbUrlBaru}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Studio create - role user ditolak (403)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/studio/media
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+body:json {
+  {
+    "title": "Dari User Biasa",
+    "type": "anime"
+  }
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

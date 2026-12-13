@@ -1,0 +1,21 @@
+meta {
+  name: Hapus media uji thumbnail
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/studio/media/{{thumbId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

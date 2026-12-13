@@ -1,0 +1,37 @@
+meta {
+  name: Register - coba kirim role creator (tetap user)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Penyusup",
+    "email": "{{hackEmail}}",
+    "password": "password123",
+    "role": "creator"
+  }
+}
+
+script:pre-request {
+  bru.setVar("hackEmail", "hack" + Date.now() + "@flipplay.test");
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("role tetap user (bukan creator)", function () {
+    expect(res.getBody().user.role).to.equal("user");
+  });
+}
+
+docs {
+  Bukti anti privilege escalation: field role dari request diabaikan (role tidak ada di $fillable).
+}

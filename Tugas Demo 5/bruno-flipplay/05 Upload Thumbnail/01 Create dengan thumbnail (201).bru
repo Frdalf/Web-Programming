@@ -1,0 +1,46 @@
+meta {
+  name: Create dengan thumbnail (201)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/studio/media
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+body:multipart-form {
+  title: {{judulThumb}}
+  type: manga
+  length: 100
+  rating: 7.5
+  thumbnail: @file(files/thumbnail.png) @contentType(image/png)
+}
+
+script:pre-request {
+  bru.setVar("judulThumb", "Demo Thumbnail " + Date.now());
+}
+
+script:post-response {
+  bru.setVar("thumbId", res.getBody().data.id);
+  bru.setVar("thumbUrl", res.getBody().data.thumbnail_url);
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("thumbnail_url terisi (disk public)", function () {
+    const u = res.getBody().data.thumbnail_url;
+    expect(u).to.include("/storage/thumbnails/");
+  });
+}
+
+docs {
+  Salin nilai thumbnail_url ke browser: gambar harus tampil.
+}

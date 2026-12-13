@@ -1,0 +1,20 @@
+meta {
+  name: Me - tanpa token (401)
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+  test("pesan: Unauthenticated.", function () {
+    expect(res.getBody().message).to.equal("Unauthenticated.");
+  });
+}

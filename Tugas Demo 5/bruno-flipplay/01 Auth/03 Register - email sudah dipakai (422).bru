@@ -1,0 +1,28 @@
+meta {
+  name: Register - email sudah dipakai (422)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Farid Dobel",
+    "email": "farid@flipplay.test",
+    "password": "password123"
+  }
+}
+
+tests {
+  test("status 422", function () {
+    expect(res.getStatus()).to.equal(422);
+  });
+  test("error di field email", function () {
+    expect(res.getBody().errors).to.have.property("email");
+  });
+}

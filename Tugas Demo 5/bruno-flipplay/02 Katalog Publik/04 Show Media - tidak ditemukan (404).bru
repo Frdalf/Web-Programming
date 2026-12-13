@@ -1,0 +1,17 @@
+meta {
+  name: Show Media - tidak ditemukan (404)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/media/99999
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

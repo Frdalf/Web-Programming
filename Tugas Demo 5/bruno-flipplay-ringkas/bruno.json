@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "FlipPlay API (Demo 5 - Ringkas)",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

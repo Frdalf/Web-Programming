@@ -1,0 +1,21 @@
+meta {
+  name: Studio delete - role user ditolak (403)
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/studio/media/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}
