@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio · FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">Flip<span>Play</span></a>
+    <nav id="nav"></nav>
+  </header>
+  <div id="alert" class="alert hidden" role="status"></div>
+  <main class="container studio">
+    <section class="card">
+      <h2 id="form-title">Tambah Konten</h2>
+      <form id="media-form" novalidate>
+        <label for="title">Judul</label>
+        <input type="text" id="title" name="title">
+        <small class="field-error" data-field="title"></small>
+
+        <div class="row">
+          <div>
+            <label for="type">Jenis</label>
+            <select id="type" name="type">
+              <option value="">— pilih —</option>
+              <option value="anime">Anime</option>
+              <option value="manga">Manga</option>
+            </select>
+            <small class="field-error" data-field="type"></small>
+          </div>
+          <div>
+            <label for="length">Episode / Chapter</label>
+            <input type="number" id="length" name="length" min="0">
+            <small class="field-error" data-field="length"></small>
+          </div>
+          <div>
+            <label for="rating">Rating (0–10)</label>
+            <input type="number" id="rating" name="rating" step="0.1">
+            <small class="field-error" data-field="rating"></small>
+          </div>
+        </div>
+
+        <label for="genres">Genre <span class="muted">(pisahkan dengan koma)</span></label>
+        <input type="text" id="genres" name="genres" placeholder="Action, Drama">
+        <small class="field-error" data-field="genres"></small>
+
+        <label for="poster_url">URL Poster <span class="muted">(opsional)</span></label>
+        <input type="url" id="poster_url" name="poster_url" placeholder="https://...">
+        <small class="field-error" data-field="poster_url"></small>
+
+        <label for="thumbnail">Thumbnail / Cover</label>
+        <input type="file" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/webp">
+        <small class="muted" id="thumb-hint">JPG, PNG, atau WEBP, maksimal 2 MB.</small>
+        <small class="field-error" data-field="thumbnail"></small>
+        <img id="thumb-preview" class="preview hidden" alt="Pratinjau thumbnail">
+
+        <div class="form-actions">
+          <button type="submit" id="save-btn" class="btn btn-primary">Simpan</button>
+          <button type="button" id="cancel-edit" class="btn btn-ghost hidden">Batal Ubah</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Konten Saya</h2>
+      <p id="studio-loading" class="loading hidden"><span class="spinner"></span> Memuat konten...</p>
+      <p id="studio-error" class="alert error static hidden"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cover</th><th>Judul</th><th>Jenis</th><th>Rating</th><th></th></tr></thead>
+          <tbody id="studio-rows"></tbody>
+        </table>
+      </div>
+      <div id="studio-pagination" class="pagination"></div>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

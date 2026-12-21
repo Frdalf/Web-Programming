@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda · FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">Flip<span>Play</span></a>
+    <nav id="nav"></nav>
+  </header>
+  <div id="alert" class="alert hidden" role="status"></div>
+  <main class="container">
+    <section class="hero">
+      <h1>Jelajahi anime &amp; manga</h1>
+      <form id="filter-form" class="filter">
+        <input type="search" id="search" placeholder="Cari judul...">
+        <select id="type-filter">
+          <option value="">Semua jenis</option>
+          <option value="anime">Anime</option>
+          <option value="manga">Manga</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Cari</button>
+      </form>
+    </section>
+
+    <p id="loading" class="loading hidden"><span class="spinner"></span> Memuat konten...</p>
+    <p id="list-error" class="alert error static hidden"></p>
+    <div id="media-grid" class="grid"></div>
+    <div id="pagination" class="pagination"></div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

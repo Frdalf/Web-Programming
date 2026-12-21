@@ -1,0 +1,25 @@
+opencollection: 1.0.0
+
+info:
+  name: FlipPlay - Demo 6
+
+request:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:8000/api
+    - name: token
+      value: ""
+    - name: userId
+      value: "1"
+    - name: mediaId
+      value: "1"
+
+docs:
+  content: Jalankan request Login terlebih dahulu; token tersimpan otomatis ke variabel {{token}}.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
