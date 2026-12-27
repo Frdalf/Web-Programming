@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "FlipPlay - Demo 6",
-    "description": "Jalankan request Login terlebih dahulu; token tersimpan otomatis ke variabel {{token}}.",
+    "description": "Klik Run untuk menjalankan semua request berurutan. Token creator dan user disimpan terpisah oleh request login.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -10,7 +10,11 @@
       "value": "http://127.0.0.1:8000/api"
     },
     {
-      "key": "token",
+      "key": "creatorToken",
+      "value": ""
+    },
+    {
+      "key": "userToken",
       "value": ""
     },
     {
@@ -19,6 +23,10 @@
     },
     {
       "key": "mediaId",
+      "value": "1"
+    },
+    {
+      "key": "studioMediaId",
       "value": "1"
     }
   ],
@@ -56,7 +64,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Budi\",\n  \"email\": \"budi@test.com\",\n  \"password\": \"password123\"\n}"
+              "raw": "{\n  \"name\": \"Budi\",\n  \"email\": \"budi{{$timestamp}}@test.com\",\n  \"password\": \"password123\"\n}"
             }
           },
           "event": [
@@ -65,9 +73,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.response.code === 200 || pm.response.code === 201) {",
-                  "  pm.collectionVariables.set(\"token\", pm.response.json().token);",
-                  "}"
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));"
                 ]
               }
             }
@@ -157,10 +163,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.response.code === 200 || pm.response.code === 201) {",
-                  "  pm.collectionVariables.set(\"token\", pm.response.json().token);",
-                  "}",
-                  "pm.collectionVariables.set(\"userId\", pm.response.json().user.id);"
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"creatorToken\", pm.response.json().token);"
                 ]
               }
             }
@@ -205,9 +209,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.response.code === 200 || pm.response.code === 201) {",
-                  "  pm.collectionVariables.set(\"token\", pm.response.json().token);",
-                  "}",
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"userToken\", pm.response.json().token);",
                   "pm.collectionVariables.set(\"userId\", pm.response.json().user.id);"
                 ]
               }
@@ -285,45 +288,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{userToken}}",
                   "type": "string"
                 }
               ]
             }
-          }
-        },
-        {
-          "name": "Logout",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
               }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/auth/logout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "logout"
-              ]
-            },
-            "description": "",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
             }
-          }
+          ]
         }
       ]
     },
@@ -363,7 +344,18 @@
             "auth": {
               "type": "noauth"
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Cari Media",
@@ -398,7 +390,18 @@
             "auth": {
               "type": "noauth"
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Detail Media",
@@ -424,7 +427,18 @@
             "auth": {
               "type": "noauth"
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -456,12 +470,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{userToken}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Detail User",
@@ -489,12 +514,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{userToken}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Koleksi User",
@@ -523,12 +559,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{userToken}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Tambah ke Koleksi",
@@ -561,16 +608,80 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{userToken}}",
                   "type": "string"
                 }
               ]
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"media_id\": 1\n}"
+              "raw": "{\n  \"media_id\": 18\n}"
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tambah ke Koleksi - Duplikat 409",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}/collection",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}",
+                "collection"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 18\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Hapus dari Koleksi",
@@ -583,7 +694,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/users/{{userId}}/collection/1",
+              "raw": "{{baseUrl}}/users/{{userId}}/collection/18",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -591,7 +702,7 @@
                 "users",
                 "{{userId}}",
                 "collection",
-                "1"
+                "18"
               ]
             },
             "description": "",
@@ -600,12 +711,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{userToken}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -638,12 +760,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{creatorToken}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Tambah Konten + Thumbnail",
@@ -671,7 +804,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{creatorToken}}",
                   "type": "string"
                 }
               ]
@@ -725,7 +858,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
-                  "pm.collectionVariables.set(\"mediaId\", pm.response.json().data.id);"
+                  "pm.collectionVariables.set(\"studioMediaId\", pm.response.json().data.id);"
                 ]
               }
             }
@@ -757,7 +890,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{creatorToken}}",
                   "type": "string"
                 }
               ]
@@ -796,14 +929,14 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/studio/media/{{mediaId}}",
+              "raw": "{{baseUrl}}/studio/media/{{studioMediaId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "studio",
                 "media",
-                "{{mediaId}}"
+                "{{studioMediaId}}"
               ]
             },
             "description": "",
@@ -812,12 +945,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{creatorToken}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Ubah Konten + File (POST _method=PATCH)",
@@ -830,14 +974,14 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/studio/media/{{mediaId}}",
+              "raw": "{{baseUrl}}/studio/media/{{studioMediaId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "studio",
                 "media",
-                "{{mediaId}}"
+                "{{studioMediaId}}"
               ]
             },
             "description": "",
@@ -846,7 +990,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{creatorToken}}",
                   "type": "string"
                 }
               ]
@@ -872,7 +1016,18 @@
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Ubah Konten (PATCH JSON)",
@@ -889,14 +1044,14 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/studio/media/{{mediaId}}",
+              "raw": "{{baseUrl}}/studio/media/{{studioMediaId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "studio",
                 "media",
-                "{{mediaId}}"
+                "{{studioMediaId}}"
               ]
             },
             "description": "",
@@ -905,7 +1060,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{creatorToken}}",
                   "type": "string"
                 }
               ]
@@ -914,7 +1069,18 @@
               "mode": "raw",
               "raw": "{\n  \"rating\": 9.2\n}"
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Hapus Konten",
@@ -927,14 +1093,14 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/studio/media/{{mediaId}}",
+              "raw": "{{baseUrl}}/studio/media/{{studioMediaId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "studio",
                 "media",
-                "{{mediaId}}"
+                "{{studioMediaId}}"
               ]
             },
             "description": "",
@@ -943,12 +1109,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{creatorToken}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Akses Studio sebagai User - 403",
@@ -976,7 +1153,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{userToken}}",
                   "type": "string"
                 }
               ]
@@ -1017,6 +1194,99 @@
             "description": "",
             "auth": {
               "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Logout (jalankan terakhir)",
+      "item": [
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Me setelah Logout - 401",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
             }
           },
           "event": [

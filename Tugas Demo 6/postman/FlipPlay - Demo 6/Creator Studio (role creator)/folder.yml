@@ -1,7 +1,0 @@
-info:
-  name: Creator Studio (role creator)
-  type: folder
-  seq: 4
-
-request:
-  auth: inherit
