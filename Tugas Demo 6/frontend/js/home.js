@@ -29,11 +29,6 @@ async function loadMedia() {
   }
 }
 
-function coverOf(media) {
-  // Thumbnail hasil upload diutamakan, lalu poster dari Kitsu
-  return media.thumbnail_url || media.poster_url;
-}
-
 function renderMedia(items) {
   const grid = $('#media-grid');
 

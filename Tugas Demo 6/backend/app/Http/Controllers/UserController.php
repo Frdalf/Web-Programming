@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AddToCollectionRequest;
+use App\Http\Requests\UpdateCollectionStatusRequest;
 use App\Http\Resources\MediaResource;
 use App\Http\Resources\UserResource;
 use App\Models\Media;
 use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
@@ -22,10 +25,19 @@ class UserController extends Controller
         return new UserResource($user->load('media')->loadCount('media'));
     }
 
-    /** GET /api/users/{user}/collection */
-    public function collection(User $user)
+    /** GET /api/users/{user}/collection?status=PLANNED (tanpa status = semua koleksi) */
+    public function collection(Request $request, User $user)
     {
-        return MediaResource::collection($user->media()->orderByPivot('created_at', 'desc')->get());
+        $request->validate([
+            'status' => ['nullable', Rule::in(User::COLLECTION_STATUSES)],
+        ]);
+
+        $media = $user->media()
+            ->when($request->query('status'), fn ($query, $status) => $query->where('media_user.status', $status))
+            ->orderByPivot('created_at', 'desc')
+            ->get();
+
+        return MediaResource::collection($media);
     }
 
     /** POST /api/users/{user}/collection  body: { "media_id": 1 } */
@@ -44,12 +56,34 @@ class UserController extends Controller
             ], 409);
         }
 
+        // status tidak dikirim -> otomatis PLANNED (default kolom di database)
         $user->media()->attach($mediaId);
 
         return response()->json([
             'message' => 'Media berhasil ditambahkan ke koleksi',
-            'data'    => new MediaResource(Media::find($mediaId)),
+            'data'    => new MediaResource($user->media()->find($mediaId)),
         ], 201);
+    }
+
+    /** PATCH /api/users/{user}/collection/{media}  body: { "status": "COMPLETED" } */
+    public function updateCollectionStatus(UpdateCollectionStatusRequest $request, User $user, Media $media)
+    {
+        if ($denied = $this->denyIfNotOwner($user)) {
+            return $denied;
+        }
+
+        if (! $user->media()->whereKey($media->id)->exists()) {
+            return response()->json([
+                'message' => 'Media tidak ada di koleksi pengguna',
+            ], 404);
+        }
+
+        $user->media()->updateExistingPivot($media->id, ['status' => $request->validated('status')]);
+
+        return response()->json([
+            'message' => 'Status koleksi berhasil diubah',
+            'data'    => new MediaResource($user->media()->find($media->id)),
+        ]);
     }
 
     /** DELETE /api/users/{user}/collection/{media} */

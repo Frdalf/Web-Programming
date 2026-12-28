@@ -1,0 +1,36 @@
+info:
+  name: Ubah Status Koleksi
+  type: http
+  seq: 7
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/users/{{userId}}/collection/18"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "status": "COMPLETED"
+      }
+  auth:
+    type: bearer
+    token: "{{userToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test("Status 200", () => expect(res.getStatus()).to.equal(200));
+        test("Status koleksi menjadi COMPLETED", () => expect(res.getBody().data.status).to.eql("COMPLETED"));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

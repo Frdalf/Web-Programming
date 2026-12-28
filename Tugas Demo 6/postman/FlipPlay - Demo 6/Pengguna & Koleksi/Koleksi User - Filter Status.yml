@@ -1,0 +1,34 @@
+info:
+  name: Koleksi User - Filter Status
+  type: http
+  seq: 12
+
+http:
+  method: GET
+  url: "{{baseUrl}}/users/{{userId}}/collection?status=COMPLETED"
+  headers:
+    - name: Accept
+      value: application/json
+  params:
+    - name: status
+      value: COMPLETED
+      type: query
+  auth:
+    type: bearer
+    token: "{{userToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test("Status 200", () => expect(res.getStatus()).to.equal(200));
+        const items = res.getBody().data;
+        test("Semua berstatus COMPLETED", () => items.forEach((m) => expect(m.status).to.eql("COMPLETED")));
+        test("Media 18 ikut tampil", () => expect(items.map((m) => m.id)).to.include(18));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

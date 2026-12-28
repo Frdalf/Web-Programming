@@ -22,6 +22,7 @@ class MediaResource extends JsonResource
             // hanya muncul jika relasi di-eager load (with / load)
             'collected_by' => UserResource::collection($this->whenLoaded('users')),
             // hanya muncul saat media dibaca lewat relasi (ada data pivot)
+            'status'       => $this->whenPivotLoaded('media_user', fn () => $this->pivot->status),
             'added_at'     => $this->whenPivotLoaded('media_user', fn () => $this->pivot->created_at),
             'created_at'   => $this->created_at,
         ];

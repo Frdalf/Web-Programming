@@ -1,0 +1,53 @@
+info:
+  name: Tambah Konten + Thumbnail
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/studio/media"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: multipart-form
+    data:
+      - name: title
+        type: text
+        value: Konten Baru Postman
+      - name: type
+        type: text
+        value: anime
+      - name: length
+        type: text
+        value: "12"
+      - name: rating
+        type: text
+        value: "8.5"
+      - name: genres[]
+        type: text
+        value: Action
+      - name: genres[]
+        type: text
+        value: Comedy
+      - name: thumbnail
+        type: file
+        value: []
+        description: Pilih file gambar (maks 2 MB)
+  auth:
+    type: bearer
+    token: "{{creatorToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test("Status 201", () => expect(res.getStatus()).to.equal(201));
+        bru.setCollectionVar("studioMediaId", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

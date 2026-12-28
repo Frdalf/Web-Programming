@@ -1,0 +1,28 @@
+info:
+  name: Koleksi User - Semua (tanpa filter)
+  type: http
+  seq: 14
+
+http:
+  method: GET
+  url: "{{baseUrl}}/users/{{userId}}/collection"
+  headers:
+    - name: Accept
+      value: application/json
+  auth:
+    type: bearer
+    token: "{{userToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test("Status 200", () => expect(res.getStatus()).to.equal(200));
+        test("Media 18 tampil dengan status COMPLETED", () => expect(res.getBody().data.find((m) => m.id === 18)?.status).to.eql("COMPLETED"));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

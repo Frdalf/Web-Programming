@@ -1,0 +1,44 @@
+opencollection: 1.0.0
+
+info:
+  name: FlipPlay - Demo 6
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:8000/api
+    - name: creatorToken
+      value: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3OTg0MTc3NjUsImV4cCI6MTc5ODQyMTM2NSwibmJmIjoxNzk4NDE3NzY1LCJqdGkiOiJicm1NOEIxNjJoVktkWjFSIiwic3ViIjoiMyIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJyb2xlIjoiY3JlYXRvciJ9.nKu4YNNA2M7M3BPC_sC6lMEmoL0cY1YE9Lm8XaBTsV4
+    - name: userId
+      value:
+        type: number
+        data: "2"
+    - name: mediaId
+      value: "1"
+    - name: studioMediaId
+      value:
+        type: number
+        data: "25"
+    - name: userToken
+      value: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3OTg0MjAyNjMsImV4cCI6MTc5ODQyMzg2MywibmJmIjoxNzk4NDIwMjYzLCJqdGkiOiJnWERXakMyWTJQZnBHTEVTIiwic3ViIjoiOSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJyb2xlIjoidXNlciJ9.9Ayt7OYuHjnAU38TKpbocwcTKOEk4dBGEibB-aa39uU
+
+docs:
+  content: Klik Run untuk menjalankan semua request berurutan. Token creator dan user disimpan terpisah oleh request login.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

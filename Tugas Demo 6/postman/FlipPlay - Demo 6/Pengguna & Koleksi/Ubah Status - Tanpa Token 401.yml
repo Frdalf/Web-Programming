@@ -1,0 +1,31 @@
+info:
+  name: Ubah Status - Tanpa Token 401
+  type: http
+  seq: 11
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/users/{{userId}}/collection/18"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "status": "PLANNED"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: test("Status 401", () => expect(res.getStatus()).to.equal(401));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

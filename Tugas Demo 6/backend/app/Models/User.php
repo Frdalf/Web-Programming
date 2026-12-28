@@ -14,6 +14,9 @@ class User extends Authenticatable implements JWTSubject
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
+    /** Status media di koleksi (kolom pivot media_user.status, default PLANNED). */
+    public const COLLECTION_STATUSES = ['PLANNED', 'IN_PROGRESS', 'COMPLETED'];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -67,6 +70,6 @@ class User extends Authenticatable implements JWTSubject
     /** Relasi many-to-many: koleksi media milik pengguna (pengganti $collection di Demo 3). */
     public function media(): BelongsToMany
     {
-        return $this->belongsToMany(Media::class, 'media_user')->withTimestamps();
+        return $this->belongsToMany(Media::class, 'media_user')->withPivot('status')->withTimestamps();
     }
 }

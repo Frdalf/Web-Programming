@@ -38,6 +38,7 @@ Route::middleware('auth:api')->group(function () {
     Route::get('users/{user}', [UserController::class, 'show']);
     Route::get('users/{user}/collection', [UserController::class, 'collection']);
     Route::post('users/{user}/collection', [UserController::class, 'addToCollection']);
+    Route::patch('users/{user}/collection/{media}', [UserController::class, 'updateCollectionStatus']);
     Route::delete('users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
 
     // Creator Studio: HANYA role creator (role middleware berjalan setelah auth:api)

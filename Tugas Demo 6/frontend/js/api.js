@@ -101,6 +101,11 @@ function escapeHTML(value) {
   return div.innerHTML;
 }
 
+function coverOf(media) {
+  // Thumbnail hasil upload diutamakan, lalu poster dari Kitsu
+  return media.thumbnail_url || media.poster_url;
+}
+
 function showAlert(text, type = 'success') {
   const el = $('#alert');
   if (!el) return;
@@ -144,6 +149,8 @@ function renderNav() {
 
   const user = Session.user;
   let links = '<a href="index.html">Beranda</a>';
+
+  if (Session.isLoggedIn) links += '<a href="collection.html">Koleksi Saya</a>';
 
   // Creator Studio hanya DITAMPILKAN untuk role creator (kosmetik/UX).
   // Proteksi sesungguhnya tetap di backend: middleware role:creator.

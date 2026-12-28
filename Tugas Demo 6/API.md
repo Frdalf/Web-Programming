@@ -21,8 +21,9 @@ Accept: application/json
 | GET | `/media/{id}` | Tidak | — | Detail konten + pengguna yang mengoleksi |
 | GET | `/users` | Ya (Bearer) | Semua | Daftar pengguna + jumlah koleksi |
 | GET | `/users/{id}` | Ya (Bearer) | Semua | Profil pengguna + koleksinya |
-| GET | `/users/{id}/collection` | Ya (Bearer) | Semua | Koleksi milik pengguna |
-| POST | `/users/{id}/collection` | Ya (Bearer) | Pemilik akun | Tambah konten ke koleksi sendiri (`media_id`) |
+| GET | `/users/{id}/collection` | Ya (Bearer) | Semua | Koleksi milik pengguna beserta `status`; filter opsional `?status=` (tanpa filter = semua) |
+| POST | `/users/{id}/collection` | Ya (Bearer) | Pemilik akun | Tambah konten ke koleksi sendiri (`media_id`), status awal otomatis `PLANNED` |
+| PATCH | `/users/{id}/collection/{media_id}` | Ya (Bearer) | Pemilik akun | Ubah status konten di koleksi sendiri (`status`) |
 | DELETE | `/users/{id}/collection/{media_id}` | Ya (Bearer) | Pemilik akun | Hapus konten dari koleksi sendiri |
 | GET | `/studio/media` | Ya (Bearer) | creator | Daftar konten di Creator Studio |
 | POST | `/studio/media` | Ya (Bearer) | creator | Tambah konten (multipart, mendukung upload `thumbnail`) |
@@ -49,6 +50,14 @@ Respons login dan register **tidak** dibungkus `data`:
 ```json
 { "message": "Login berhasil", "user": { "id": 3, "name": "Creator FlipPlay", "role": "creator" }, "token": "eyJ..." }
 ```
+
+**Ubah status koleksi** (`application/json`)
+
+```json
+{ "status": "IN_PROGRESS" }
+```
+
+Nilai `status`: `PLANNED` (status awal), `IN_PROGRESS`, `COMPLETED`. Nilai lain menghasilkan 422.
 
 **Tambah / ubah konten Studio** (`multipart/form-data`)
 

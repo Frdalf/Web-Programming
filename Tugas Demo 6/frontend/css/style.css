@@ -91,6 +91,7 @@ input.invalid, select.invalid { border-color: var(--danger); }
 .meta, .genres { margin: 0; color: var(--muted); font-size: .8rem; }
 .genres { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .collect-btn { margin-top: auto; }
+.status-select { margin-top: 6px; padding: 6px 8px; font-size: .8rem; }
 .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 26px; color: var(--muted); font-size: .9rem; }
 
 /* ---------- Auth ---------- */

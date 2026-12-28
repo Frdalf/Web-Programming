@@ -1,0 +1,32 @@
+info:
+  name: Koleksi User - Filter Tanpa Media 18
+  type: http
+  seq: 13
+
+http:
+  method: GET
+  url: "{{baseUrl}}/users/{{userId}}/collection?status=PLANNED"
+  headers:
+    - name: Accept
+      value: application/json
+  params:
+    - name: status
+      value: PLANNED
+      type: query
+  auth:
+    type: bearer
+    token: "{{userToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test("Status 200", () => expect(res.getStatus()).to.equal(200));
+        test("Media 18 (COMPLETED) tidak tampil di filter PLANNED", () => expect(res.getBody().data.map((m) => m.id)).to.not.include(18));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
